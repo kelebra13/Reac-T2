@@ -1,0 +1,25 @@
+.custom-header {
+  background: linear-gradient(135deg, #1e1e2f, #252538);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  border: 1px solid #3a3a52;
+  text-align: center;
+}
+
+.header-title {
+  color: #646cff;
+  font-size: 2rem;
+  margin: 0 0 5px 0;
+}
+
+.header-welcome {
+  color: #b3b3b3;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.highlight {
+  color: #00dfa2;
+  font-weight: bold;
+}

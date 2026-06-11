@@ -1,0 +1,37 @@
+.toggle-wrapper {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-toggle {
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-toggle.inactive {
+  background: #242424;
+  color: #646cff;
+  border: 2px solid #646cff;
+}
+
+.btn-toggle.inactive:hover {
+  background: #646cff;
+  color: #fff;
+}
+
+.btn-toggle.active {
+  background: #00dfa2;
+  color: #121214;
+}
+
+.btn-toggle.active:hover {
+  background: #00c48f;
+  transform: scale(1.02);
+}
