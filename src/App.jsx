@@ -10,10 +10,16 @@ import TodoList from './components/TodoList.jsx';
 import BotonAlternar from './components/BotonAlternar.jsx';
 import Events from './components/Events.jsx';
 
+// Tema 4
+import Perfil from './components/Perfil.jsx';
+import Buscador from './components/Buscador.jsx'
+import SelectorColor from './components/SelectorColor.jsx';
+import Caja from './components/Caja.jsx';
+
 function App() {
   const [count, setCount] = useState(0);
 
-  // Array de datos inicial con al menos 5 elementos para la lista dinámica
+  // 1. Array de datos inicial para la lista dinámica
   const tareasIniciales = [
     { id: 1, texto: 'Configurar la arquitectura del POS en .NET', completada: true },
     { id: 2, texto: 'Validar JSON de pruebas de certificación de la DGII', completada: true },
@@ -22,6 +28,26 @@ function App() {
     { id: 5, texto: 'Monitorear rendimiento del contenedor en Proxmox', completada: false }
   ];
 
+  //  Definicion del objeto de datos del usuario
+  const datosUsuario = {
+    nombre: "Yirmy Herrera",
+    rol: "Desarrollador",
+    activo: true
+  };
+
+  //Funcion del buscador, guarda lo que el hijo encuentr
+  const [resultado,setResultado]=useState("Nada buscado");
+
+  //Funcion que ejecuta el hijo
+  const recibirBusqueda=(termino)=>{
+    setResultado(termino);
+  }
+
+  //Funcion el padre guarda el estado que comparten los hijos
+  const [color,setColor]=useState("#333333")
+
+
+  //
   return (
     <>
       <section id="center">
@@ -32,8 +58,34 @@ function App() {
         </div>
 
         {/* 1. Componente funcional usando Props */}
-        <Header titulo="Panel de Control" usuario="Yirmy Herrera" />
+        <Header titulo="Panel de Control" usuario={datosUsuario.nombre} />
+          <h1>Practica 4 Perfil</h1>
+        {/* Renderizar el componente Perfil dentro del flujo visual */}
+        <Perfil        
+          nombre={datosUsuario.nombre}
+          rol={datosUsuario.rol}
+          activo={datosUsuario.activo}
+        />
 
+        <div>
+          <h1>Practica 4 Buscador</h1>
+          <p><strong>Estado en el padre:</strong>{resultado}</p>
+          <hr />
+          {
+            //Paso la funcion al hijo
+            <Buscador onBuscar={recibirBusqueda}/>
+          }
+        </div>
+
+        <div>
+        <h1>Practica 4 Selector color y caja</h1>
+            <hr></hr>
+          {/* Hermano 1 recibe la funcion a modificar */}
+          <SelectorColor onCambiarColor={setColor}/>
+ {/* Hermano 2 recibe el valor */}
+          <Caja colorActual={color}/>
+
+        </div>
         {/* 2. Componente funcional que recibe el Array y genera la lista dinámica */}
         <TodoList listadoInicial={tareasIniciales} />
 
