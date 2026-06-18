@@ -24,7 +24,8 @@ setCuenta(cuenta-1);
             justifyContent:"center",
             alignItems:"center",
             minHeight:"15vh",
-            width:"100vw",
+            borderRadius:"15px",
+            width:"100%",
             backgroundColor:"#f0f0f0",  
             gap:"10px"}}>
     <h2>Contador: {cuenta}</h2>

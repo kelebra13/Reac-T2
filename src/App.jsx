@@ -65,9 +65,11 @@ const [equipos, setEquipos] = useState([
   return (
    
     <>
+      {/* 1. Componente funcional usando Props */}
+        <Header titulo="Panel de Control" usuario={datosUsuario.nombre} />
  <Contador/>
       <section id="center">
-        <div className="hero">
+        <div className="hero">          
           <img src={heroImg} className="base" width="170" height="179" alt="" />
           <img src={reactLogo} className="framework" alt="React logo" />
           <img src={viteLogo} className="vite" alt="Vite logo" />
@@ -84,8 +86,7 @@ const [equipos, setEquipos] = useState([
 
 
         
-        {/* 1. Componente funcional usando Props */}
-        <Header titulo="Panel de Control" usuario={datosUsuario.nombre} />
+      
           <h1>Practica 4 Perfil</h1>
         {/* Renderizar el componente Perfil dentro del flujo visual */}
         <Perfil        
