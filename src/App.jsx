@@ -16,8 +16,19 @@ import Buscador from './components/Buscador.jsx'
 import SelectorColor from './components/SelectorColor.jsx';
 import Caja from './components/Caja.jsx';
 
+  //Yo practicando
+  import Contador from './components/Contador.jsx';
+
+  //Tic tac toc
+  import { Board } from './components/Board.jsx';
+
+
+  //Mi propia practica
+  import Formulario from './components/Formulario.jsx';  
+  import ListaEquipos from './components/ListaEquipos.jsx';
 function App() {
   const [count, setCount] = useState(0);
+
 
   // 1. Array de datos inicial para la lista dinámica
   const tareasIniciales = [
@@ -45,11 +56,16 @@ function App() {
 
   //Funcion el padre guarda el estado que comparten los hijos
   const [color,setColor]=useState("#333333")
-
+const [equipos, setEquipos] = useState([
+  { id: 1, nombre: 'Aire AC 12k BTU', watts: 1200, horas: 8 },
+  { id: 2, nombre: 'Nevera Inverter', watts: 350, horas: 24 }
+]);
 
   //
   return (
+   
     <>
+ <Contador/>
       <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
@@ -57,6 +73,17 @@ function App() {
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
 
+        <div className="practica-juego" style={{ marginBottom: '40px' }}>
+          <Board />
+        </div>
+        
+        <Formulario/>
+        <hr style={{ border: '1px solid #2a2a3a', margin: '40px 0' }} />
+        <ListaEquipos listado={equipos} />
+        <hr style={{ border: '1px solid #2a2a3a', margin: '40px 0' }} />
+
+
+        
         {/* 1. Componente funcional usando Props */}
         <Header titulo="Panel de Control" usuario={datosUsuario.nombre} />
           <h1>Practica 4 Perfil</h1>
@@ -109,6 +136,8 @@ function App() {
 
       <div className="ticks"></div>
       <section id="spacer"></section>
+
+
     </>
   );
 }
